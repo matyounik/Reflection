@@ -18,18 +18,25 @@ public class App2 {
 
         sb.append("{");
 
-        for (Field field : fields) {
+        for (int i = 0; i < fields.length; i++) {
+            Field field = fields[i];
             field.setAccessible(true);
             Object value = field.get(person);
 
             sb.append('"')
                     .append(field.getName())
                     .append('"')
-                    .append(": ")
-                    .append('"')
-                    .append(value)
-                    .append('"').append(',');
+                    .append(": ");
 
+            if (value instanceof String) {
+                sb.append('"').append(value).append('"');
+            } else {
+                sb.append(value);
+            }
+
+            if (i < fields.length - 1) {
+                sb.append(", ");
+            }
         }
 
         sb.append("}");
